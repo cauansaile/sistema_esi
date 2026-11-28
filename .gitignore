@@ -1,0 +1,24 @@
+# Credenciais e configurações locais (a versão publicada é gerada no build)
+.env
+.env.*
+!.env.example
+js/config.js
+js/config.local.js
+
+# Saída da publicação
+/dist/
+/node_modules/
+
+# Backups e exportações: nunca versionar dados pessoais de alunos
+/backups/
+*.dump
+*.backup
+*.bak
+*.pgdump
+*.sql.gz
+*.csv
+
+# Ferramentas/IDE
+.DS_Store
+Thumbs.db
+.vscode/.ropeproject
