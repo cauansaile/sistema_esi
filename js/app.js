@@ -1,4 +1,5 @@
-// Configure URL e chave publicavel em js/config.js (nunca use service_role).
+// Em produção, js/config.js é GERADO por scripts/build.mjs usando variáveis públicas da Vercel.
+// No Live Server local, mantenha seu arquivo js/config.js local (ignorado no Git).
 const client = window.supabase?.createClient(window.ESI_SUPABASE_URL || "", window.ESI_SUPABASE_ANON_KEY || "");
 let cloudData = {students:[],payments:[],expenses:[],grades:[]};
 const getData = () => cloudData;
@@ -6,8 +7,11 @@ const fmtDate = s => s ? String(s).split("-").reverse().join("/") : "—";
 const configured = () => Boolean(window.ESI_SUPABASE_URL && window.ESI_SUPABASE_ANON_KEY && !window.ESI_SUPABASE_URL.includes('SEU-PROJETO'));
 const showError = e => {console.error(e); let el=document.querySelector('#cloud-alert'); if(!el){el=document.createElement('p');el.id='cloud-alert';el.className='cloud-alert';document.querySelector('.page-content, .login-card, main')?.prepend(el);}if(el)el.textContent='Erro ao acessar a nuvem: '+(e?.message||String(e));};
 async function loadData(){
+  // Defesa em profundidade: restringe explicitamente as consultas à escola ativa.
+  // O RLS do PostgreSQL continua sendo o controle de segurança obrigatório.
+  const school_id = await currentSchool();
   const tables=['students','payments','expenses','grades'];
-  const responses=await Promise.all(tables.map(t=>client.from(t).select('*').order('created_at',{ascending:true})));
+  const responses=await Promise.all(tables.map(t=>client.from(t).select('*').eq('school_id',school_id).order('created_at',{ascending:true})));
   for(let i=0;i<responses.length;i++)if(responses[i].error)throw responses[i].error;
   const [students,payments,expenses,grades]=responses.map(r=>r.data);
   const names=new Map(students.map(s=>[s.id,s.name]));
@@ -18,11 +22,17 @@ async function loadData(){
     grades:grades.map(g=>({...g,student:names.get(g.student_id)||'Aluno removido',classroom:students.find(s=>s.id===g.student_id)?.classroom||'—',grade:Number(g.score)}))
   };
 }
+let activeSchoolId = null;
 async function currentSchool(){
- const {data,error}=await client.from('memberships').select('school_id').limit(1).maybeSingle();
+ if(activeSchoolId)return activeSchoolId;
+ // Nunca escolha silenciosamente uma escola quando o usuário tiver vários vínculos.
+ // O seletor multi-escolas será criado na Fase 2.
+ const {data,error}=await client.from('memberships').select('school_id').limit(2);
  if(error)throw error;
- if(!data)throw new Error('Sua conta ainda não foi vinculada à escola. Consulte o README.');
- return data.school_id;
+ if(!data?.length)throw new Error('Sua conta ainda não foi vinculada à escola.');
+ if(data.length > 1)throw new Error('Sua conta tem acesso a mais de uma escola. O seletor de escolas será implementado na Fase 2; por segurança o acesso está temporariamente bloqueado.');
+ activeSchoolId=data[0].school_id;
+ return activeSchoolId;
 }
 const money = n => n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const initials = name => name.split(" ").filter(Boolean).slice(0,2).map(x=>x[0]).join("").toUpperCase();
