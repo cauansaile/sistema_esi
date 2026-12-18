@@ -1,0 +1,25 @@
+/* Fase 2 — Seletor e equipe */
+[hidden]{display:none!important}
+#esi-school-select{max-width:220px;margin-right:14px;border-color:#dcdff0;padding:9px;font-size:12px}
+.team-form{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:18px}
+.team-form label{display:grid;gap:6px;flex:1 1 200px;font-size:12px;font-weight:600}
+.team-form input,.team-form select,.invite-output input{border:1px solid #d6dce6;border-radius:9px;padding:11px;min-width:0;width:100%;font:inherit;background:white}
+.invite-output{display:flex;align-items:center;gap:9px;margin-top:14px}
+.invite-output input{flex:1}
+.team-role{min-width:130px}
+.esi-entry{background:#fff;width:min(550px,95vw);border-radius:18px;padding:32px;box-shadow:0 25px 80px #101b2e66;display:grid;gap:16px}
+.esi-entry h1{font:800 25px Manrope;margin:0;color:#26364d}
+.esi-entry p{font-size:13px;line-height:1.6;margin:0}
+.brand-entry{display:flex;align-items:center;gap:10px;font:700 17px Manrope}
+.brand-entry .brand-mark{width:38px;height:38px;font-size:22px}
+.entry-form{display:grid;gap:14px}
+.entry-form label{display:grid;gap:6px;font-weight:600;font-size:12px;color:#526278}
+.entry-form input{padding:12px;border:1px solid #d9deea;border-radius:9px;font:inherit;width:100%}
+.entry-actions{display:flex;gap:10px;flex-wrap:wrap}
+.school-list{display:grid;gap:10px}
+.school-choice{display:flex;align-items:center;justify-content:space-between;background:#f7f8fe;border:1px solid #dfe1f0;padding:17px;text-align:left;border-radius:10px;cursor:pointer;color:#293751}
+.school-choice:hover{border-color:#756ad2}
+.school-choice small{color:#707d90}
+.invite-description{padding:13px;border:1px solid #dfe4f0;border-radius:9px;background:#f8f9fc;font-size:12px;color:#43516a}
+#invite-feedback,#school-feedback,#team-feedback{font-size:12px;color:#5a4787;margin:10px 0}
+@media(max-width:650px){#esi-school-select{max-width:125px}.team-form{display:grid}.esi-entry{padding:22px}}

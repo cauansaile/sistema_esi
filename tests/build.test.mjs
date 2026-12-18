@@ -23,6 +23,9 @@ test('o build exige configuração válida e não publica documentos internos',a
   const cfg=await readFile(path.join(out,'js/config.js'),'utf8');
   assert.match(cfg,/https:\/\/exemplo.supabase.co/);
   assert.doesNotMatch(cfg,/sb_secret_/);
+  assert.match(await readFile(path.join(out,'equipe.html'),'utf8'),/team-invite-form/);
+  assert.match(await readFile(path.join(out,'convite.html'),'utf8'),/invite-auth/);
+  assert.match(await readFile(path.join(out,'escolas.html'),'utf8'),/school-list/);
   await assert.rejects(access(path.join(out,'database/schema.sql')));
   await assert.rejects(access(path.join(out,'README.txt')));
   await assert.rejects(access(path.join(out,'.env')));

@@ -18,7 +18,8 @@ if (!/^(sb_publishable_[a-zA-Z0-9_-]+|eyJ[a-zA-Z0-9._-]+)$/.test(key)) {
 
 const pages = [
   'index.html', 'dashboard.html', 'alunos.html', 'cadastro-aluno.html',
-  'financeiro.html', 'notas.html', 'responsaveis.html'
+  'financeiro.html', 'notas.html', 'responsaveis.html',
+  'equipe.html', 'escolas.html', 'convite.html', 'nova-escola.html'
 ];
 
 // Lista explícita evita expor schema.sql, documentos, backups ou arquivos .env no site.
@@ -30,10 +31,11 @@ for (const file of pages) {
   await writeFile(path.join(output, file), html);
 }
 await cp(path.join(root, 'css/style.css'), path.join(output, 'css/style.css'));
+await cp(path.join(root, 'css/fase2.css'), path.join(output, 'css/fase2.css'));
 await cp(path.join(root, 'js/app.js'), path.join(output, 'js/app.js'));
 await writeFile(path.join(output, 'js/config.js'),
   `// Arquivo público gerado automaticamente. NÃO coloque chave secreta aqui.\n` +
   `window.ESI_SUPABASE_URL = ${JSON.stringify(url)};\n` +
   `window.ESI_SUPABASE_ANON_KEY = ${JSON.stringify(key)};\n`
 );
-console.log('Build estático concluído em dist/: 7 páginas, CSS e JS. SQL/documentos não publicados.');
+console.log('Build estático concluído em dist/: 11 páginas, CSS e JS. SQL/documentos não publicados.');

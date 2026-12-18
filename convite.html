@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Convite para equipe | Sistema ESI</title><link rel="stylesheet" href="css/style.css"></head>
+<body class="login-page" data-page="convite"><main class="esi-entry"><div class="brand-entry"><span class="brand-mark">E</span><strong>Sistema ESI</strong></div><h1>Convite para equipe</h1><p class="muted">Valide seu convite e entre com o e-mail indicado pela escola. Não compartilhe este link.</p>
+<div class="invite-description" id="invite-summary">Verificando convite...</div>
+<form id="invite-auth" class="entry-form"><label>E-mail<input type="email" name="email" required autocomplete="email"></label><label>Senha<input type="password" name="password" required minlength="6" autocomplete="current-password"></label>
+<div class="entry-actions"><button class="btn btn-primary" type="submit" name="mode" value="login">Entrar</button><button class="btn btn-light" type="submit" name="mode" value="register">Criar conta</button></div></form>
+<button class="btn btn-primary" id="accept-invite" type="button">Aceitar convite com esta conta</button> <button class="btn btn-light" id="invite-logout" type="button">Trocar conta</button><p id="invite-feedback" aria-live="polite"></p>
+<small class="muted">Se criar uma conta, confirme o e-mail e reabra o convite antes de aceitar. O e-mail da conta deve ser o mesmo do convite.</small>
+</main><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script><script src="js/config.js"></script><script src="js/app.js"></script></body></html>
